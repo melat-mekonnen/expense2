@@ -12,6 +12,7 @@ import LoadingSpinner from "@/components/LoadingSpinner";
 import { useAuth } from "@/components/AuthProvider";
 import Link from "next/link";
 import { classes, getCategoryHex } from "@/lib/theme";
+import { BadgeDollarSign, ReceiptText, Tags } from "lucide-react";
 
 export default function DashboardPage() {
   const { user, loading: authLoading } = useAuth();
@@ -56,18 +57,18 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
         <DashboardCard
           title="Total Expenses"
-          value={`$${totalExpense.toFixed(2)}`}
-          icon="💰"
+          value={`ETB ${totalExpense.toFixed(2)}`}
+          icon={<BadgeDollarSign className="w-6 h-6" />}
         />
         <DashboardCard
           title="Number of Expenses"
           value={expenses.length}
-          icon="📋"
+          icon={<ReceiptText className="w-6 h-6" />}
         />
         <DashboardCard
           title="Categories Used"
           value={Object.keys(categoryTotals).length}
-          icon="🏷️"
+          icon={<Tags className="w-6 h-6" />}
         />
       </div>
 
@@ -108,7 +109,7 @@ export default function DashboardPage() {
                     />
                     <span className={`${classes.textMuted} truncate`}>{category}</span>
                     <span className={`${classes.textBody} font-medium ml-auto`}>
-                      ${amount.toFixed(2)}
+                      ETB {amount.toFixed(2)}
                     </span>
                   </div>
                 ))}
@@ -145,7 +146,7 @@ export default function DashboardPage() {
                     </p>
                   </div>
                   <p className={classes.amount}>
-                    ${expense.amount.toFixed(2)}
+                    ETB {expense.amount.toFixed(2)}
                   </p>
                 </div>
               ))}
